@@ -1,0 +1,223 @@
+output of cells
+
+
+
+Data Structure:
+
+
+
+
+
+📋 SCHEMA (Column names & types):
+
+==================================================
+
+root
+
+ |-- asin: string (nullable = true)
+
+ |-- helpful_vote: long (nullable = true)
+
+ |-- images: array (nullable = true)
+
+ |    |-- element: struct (containsNull = true)
+
+ |    |    |-- attachment_type: string (nullable = true)
+
+ |    |    |-- large_image_url: string (nullable = true)
+
+ |    |    |-- medium_image_url: string (nullable = true)
+
+ |    |    |-- small_image_url: string (nullable = true)
+
+ |-- parent_asin: string (nullable = true)
+
+ |-- rating: double (nullable = true)
+
+ |-- text: string (nullable = true)
+
+ |-- timestamp: long (nullable = true)
+
+ |-- title: string (nullable = true)
+
+ |-- user_id: string (nullable = true)
+
+ |-- verified_purchase: boolean (nullable = true)
+
+
+
+Sample Data:
+
+📄 SAMPLE DATA (First 5 rows):
+==================================================
++----------+------------+--------------------------------------------------+-----------+------+--------------------------------------------------+-------------+-----------------------------------+----------------------------+-----------------+
+|      asin|helpful_vote|                                            images|parent_asin|rating|                                              text|    timestamp|                              title|                     user_id|verified_purchase|
++----------+------------+--------------------------------------------------+-----------+------+--------------------------------------------------+-------------+-----------------------------------+----------------------------+-----------------+
+|B08L6L3X1S|           0|[{IMAGE, https://images-na.ssl-images-amazon.co...| B08L6L3X1S|   4.0|I bought this bc I thought it had the nice whit...|1612044451196|   No white background! It’s clear!|AFKZENTNBQ7A7V7UXW5JJI6UGRYQ|             true|
+|B079BPGF6C|           2|                                                []| B079BPGF6C|   5.0|Perfect. How pissed am I that I recently paid $...|1534443517349|Awesome!  Great price!  Works well!|AFKZENTNBQ7A7V7UXW5JJI6UGRYQ|             true|
+|B088DR7Z5B|           3|[{IMAGE, https://m.media-amazon.com/images/I/B1...| B0BBGGC8F2|   5.0|Overall very happy with the end result. If you ...|1629235304798| Worked but took an hour to install|AGCI7FAH4GL5FI65HYLKWTMFZ2CQ|             true|
+|B07XRDHDNQ|           0|[{IMAGE, https://images-na.ssl-images-amazon.co...| B07XRDHDNQ|   4.0|Lasted about 9 months then the lock button brok...|1590470082910|                             Decent|AGCI7FAH4GL5FI65HYLKWTMFZ2CQ|             true|
+|B00A8ZDL9Y|           0|                                                []| B00A8ZDL9Y|   5.0|LOVE THIS CASE! Works better than my expensive ...|1408994588000|                           LOVE IT!|AGCI7FAH4GL5FI65HYLKWTMFZ2CQ|             true|
++----------+------------+--------------------------------------------------+-----------+------+--------------------------------------------------+-------------+-----------------------------------+----------------------------+-----------------+
+only showing top 5 rows
+
+
+Basic Statistics:
+
+📊 BASIC STATISTICS:
+==================================================
+Total Reviews:      20,812,945
+Unique Products:    1,623,399
+Unique Reviewers:   11,598,197
+
+
+Rating Distribution:
+
+RATING DISTRIBUTION:
+==================================================
++------+--------+
+|rating|   count|
++------+--------+
+|   1.0| 2802212|
+|   2.0| 1251658|
+|   3.0| 1543387|
+|   4.0| 2446330|
+|   5.0|12769358|
++------+--------+
+
+
+ RATING PERCENTAGE:
+==================================================
++------+--------+----------+
+|rating|   count|percentage|
++------+--------+----------+
+|   1.0| 2802212|     13.46|
+|   2.0| 1251658|      6.01|
+|   3.0| 1543387|      7.42|
+|   4.0| 2446330|     11.75|
+|   5.0|12769358|     61.35|
++------+--------+----------+
+
+
+
+
+Check Missing Values:
+
+MISSING VALUES PER COLUMN:
+==================================================
++----+------+----+-------+---------+-----------------+-----+
+|asin|rating|text|user_id|timestamp|verified_purchase|title|
++----+------+----+-------+---------+-----------------+-----+
+|   0|     0|   0|      0|        0|                0|    0|
++----+------+----+-------+---------+-----------------+-----+
+
+
+
+Check Sentiment Label Distribution:
+
+SENTIMENT DISTRIBUTION:
+==================================================
++---------+--------+
+|sentiment|   count|
++---------+--------+
+| positive|15215688|
+| negative| 4053870|
+|  neutral| 1543387|
++---------+--------+
+
+
+💬 SENTIMENT PERCENTAGE:
+==================================================
++---------+--------+----------+
+|sentiment|   count|percentage|
++---------+--------+----------+
+| positive|15215688|     73.11|
+| negative| 4053870|     19.48|
+|  neutral| 1543387|      7.42|
++---------+--------+----------+
+
+
+
+Check Review Text Length:
+
+REVIEW TEXT LENGTH STATISTICS:
+==================================================
++------------------+----------+----------+
+|        avg_length|min_length|max_length|
++------------------+----------+----------+
+|175.60806180960935|         0|     33535|
++------------------+----------+----------+
+
+
+
+Check Verified vs Unverified:
+
+VERIFIED VS UNVERIFIED PURCHASES:
+==================================================
++-----------------+--------+----------+
+|verified_purchase|   count|percentage|
++-----------------+--------+----------+
+|             true|19726191|     94.78|
+|            false| 1086754|      5.22|
++-----------------+--------+----------+
+
+
+
+Check Timestamp:
+
+TIMESTAMP ANALYSIS:
+==================================================
++-----------+-------+
+|review_year|  count|
++-----------+-------+
+|       1998|      1|
+|       1999|      2|
+|       2000|     67|
+|       2001|    158|
+|       2002|    232|
+|       2003|    341|
+|       2004|    929|
+|       2005|   2076|
+|       2006|   3139|
+|       2007|   5145|
+|       2008|   7783|
+|       2009|  14668|
+|       2010|  34807|
+|       2011|  84287|
+|       2012| 205489|
+|       2013| 567034|
+|       2014| 928711|
+|       2015|1472977|
+|       2016|1699587|
+|       2017|1765561|
++-----------+-------+
+only showing top 20 rows
+
+
+Check Images Column:
+
+IMAGES ANALYSIS:
+==================================================
++----------+--------+
+|has_images|   count|
++----------+--------+
+|has_images| 1040954|
+| no_images|19771991|
++----------+--------+
+
+
+
+Save Exploration Summary:
+
+DATASET EXPLORATION SUMMARY
+----------------------------------------
+Dataset Version    : Amazon Reviews 2023
+Total Reviews      : 20,812,945
+Unique Products    : 1,623,399
+Unique Reviewers   : 11,598,197
+Null Text Rows     : 0
+Verified Reviews   : 19,726,191
+----------------------------------------
+Summary saved to Google Drive!
+
+

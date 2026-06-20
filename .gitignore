@@ -1,0 +1,19 @@
+# Secrets
+credentials.json
+config.py
+
+# Environments
+amazon_env/
+
+# Data
+data/
+Raw Data/
+PowerBi/
+Notes/
+PDFs/
+ml/
+
+# Python cache
+__pycache__/
+*.pyc
+
